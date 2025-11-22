@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>外语读本交流夜 · Foreign Book Meetup</title>
+    <style>
+        .page {
+            display: inline-block;
+            background-color: #E6F8E0; /* 暖草绿（尾号7专属） */
+            box-shadow: 0 0 30px rgba(80, 58, 35, 0.25);
+            text-align: left;
+            max-width: 720px;
+            padding: 30px 40px;
+            margin: 20px auto;
+            border-radius: 8px; /* 特殊新增：柔和圆角 */
+        }
+
+        /* 并集选择器（必需） */
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Arial', 'Microsoft YaHei', sans-serif;
+            color: #2D5F27;
+            margin-bottom: 15px;
+            letter-spacing: 0.5px; /* 特殊新增：字母间距优化 */
+        }
+
+        h1 {
+            font-size: 2.2em;
+            text-align: center;
+            border-bottom: 2px solid #A8DBA8; /* 特殊新增：底部装饰线 */
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+
+        h2 {
+            font-size: 1.8em;
+            color: #3B7D3B;
+            position: relative;
+            padding-left: 15px;
+        }
+
+        h2::before { /* 特殊新增：标题前置装饰点 */
+            content: "•";
+            color: #6FBF6F;
+            position: absolute;
+            left: 0;
+        }
+
+        h3 {
+            font-size: 1.4em;
+            color: #4A8F4A;
+            margin-top: 25px;
+        }
+
+        /* 段落样式 + 伪元素（必需） */
+        p {
+            color: #2C3E50;
+            line-height: 1.8;
+            margin: 12px 0;
+            text-indent: 2em; /* 特殊新增：中文首行缩进 */
+        }
+
+        p::first-letter { /* 必需伪元素 */
+            font-size: 1.8em;
+            color: #3B7D3B;
+            font-weight: bold;
+            float: left;
+            margin-right: 5px;
+        }
+
+        div::first-line { /* 必需伪元素 */
+            font-weight: 500;
+            color: #1E4D2E;
+        }
+
+        /* ID选择器（必需：强调重要提示） */
+        p#intro {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #D35400;
+            background-color: #F8F9FA;
+            padding: 12px 15px;
+            border-left: 4px solid #D35400; /* 特殊新增：左侧强调线 */
+            text-indent: 0; /* 取消首行缩进 */
+            border-radius: 4px;
+        }
+
+        /* 表格样式 */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            background-color: #FFFFFF;
+            border-radius: 8px; /* 特殊新增：表格圆角 */
+            overflow: hidden; /* 配合圆角 */
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08); /* 特殊新增：表格阴影 */
+        }
+
+        th, td {
+            border: 1px solid #D1E7DD;
+            padding: 12px 15px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #A8DBA8;
+            color: #2D5F27;
+            font-weight: bold;
+            text-transform: uppercase; /* 特殊新增：表头字母大写 */
+            font-size: 0.9em;
+        }
+
+        tr:nth-child(even) { /* 特殊新增：奇偶行交替色 */
+            background-color: #F0F7F0;
+        }
+
+        tr:hover { /* 特殊新增：行悬浮效果 */
+            background-color: #E8F4E8;
+        }
+
+        /* 后代选择器（必需：表格内链接） */
+        div table a {
+            color: #2980B9;
+            text-decoration: none;
+            border-bottom: 1px dotted #2980B9; /* 特殊新增：点状下划线 */
+        }
+
+        div table a:hover {
+            color: #E74C3C;
+            border-bottom: 1px solid #E74C3C;
+        }
+
+        /* 链接伪类（必需） */
+        a:link {
+            color: #2980B9;
+            text-decoration: none;
+        }
+
+        a:visited {
+            color: #9B59B6;
+        }
+
+        a:hover {
+            color: #E74C3C;
+            text-decoration: underline;
+            transform: scale(1.05); /* 特殊新增：悬浮放大 */
+            display: inline-block;
+        }
+
+        a:active {
+            color: #1ABC9C;
+        }
+
+        /* 带类名的链接（必需） */
+        a.red {
+            color: #E74C3C;
+            font-weight: bold;
+            padding: 5px 10px;
+            border: 1px solid #E74C3C;
+            border-radius: 4px; /* 特殊新增：按钮化样式 */
+            margin-right: 15px;
+        }
+
+        a.red:hover {
+            background-color: #E74C3C;
+            color: white;
+            text-decoration: none;
+        }
+
+        a.blue {
+            color: #3498DB;
+            font-weight: bold;
+            padding: 5px 10px;
+            border: 1px solid #3498DB;
+            border-radius: 4px; /* 特殊新增：按钮化样式 */
+        }
+
+        a.blue:hover {
+            background-color: #3498DB;
+            color: white;
+            text-decoration: none;
+        }
+
+        /* 底部公告区 */
+        .notice {
+            background-color: #F8F9FA;
+            padding: 20px;
+            border-radius: 8px; /* 特殊新增：圆角 */
+            border: 1px dashed #A8DBA8; /* 特殊新增：虚线边框 */
+            margin-top: 30px;
+        }
+
+        .notice p {
+            text-indent: 0; /* 取消公告首行缩进 */
+            margin: 8px 0;
+            color: #34495E;
+            font-size: 0.95em;
+        }
+
+        /* 特殊新增：英文短语高亮 */
+        .english-highlight {
+            background-color: #FFF3CD;
+            padding: 2px 5px;
+            border-radius: 3px;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body style="background-color: #F5F5F5; text-align: center;">
+    <div class="page">
+        <!-- ①顶部标题区 -->
+        <div>
+            <h1>外语读本交流夜 · Foreign Book Meetup</h1>
+        </div>
+
+        <!-- ②活动介绍区 -->
+        <div>
+            <h2 id="intro">活动介绍</h2>
+            <p>在全球化的今天，外语阅读不仅是语言能力的提升，更是跨文化视野的拓展。我们的交流夜旨在为热爱外语的朋友搭建一个轻松的分享平台，无论你是英语、日语、法语爱好者，还是正在攻克小语种的学习者，都能在这里找到志同道合的伙伴。</p>
+            <p>活动中，你可以分享近期阅读的外语原著、推荐宝藏译本，或是探讨不同语言背后的文化差异。我们鼓励带着疑问而来，带着收获而归——无论是语法难点、文化典故，还是阅读技巧，都能在交流中碰撞出思维的火花。</p>
+            <p>As an old saying goes, <span class="english-highlight">"Reading is a conversation with the wise."</span> 外语阅读让我们跨越国界与时空，与全球的思想家、文学家对话。在这里，每一次分享都是一次文化的交融，每一次交流都是一次能力的进阶。</p>
+            <p id="intro">重要提示：请参与者提前准备10分钟的读书分享（可使用外语表达），建议携带书籍实物或电子版截图，便于现场交流互动！</p>
+        </div>
+
+        <!-- ③活动报名信息表格区 -->
+        <div>
+            <h3>报名人员信息</h3>
+            <table>
+                <tr>
+                    <th>姓名</th>
+                    <th>外语语种</th>
+                    <th>分享书籍</th>
+                    <th>语言等级</th>
+                    <th>联系方式</th>
+                </tr>
+                <tr>
+                    <td>Sofia Martinez</td>
+                    <td>西班牙语</td>
+                    <td>《百年孤独》原版</td>
+                    <td>DELE C1</td>
+                    <td><a href="mailto:sofia@example.com">邮件联系</a></td>
+                </tr>
+                <tr>
+                    <td>李明宇</td>
+                    <td>英语</td>
+                    <td>《Pride and Prejudice》</td>
+                    <td>雅思7.5</td>
+                    <td><a href="tel:13800138000">电话联系</a></td>
+                </tr>
+                <tr>
+                    <td>渡边阳菜</td>
+                    <td>日语</td>
+                    <td>《挪威的森林》原版</td>
+                    <td>N1</td>
+                    <td><a href="mailto:yoko@example.com">邮件联系</a></td>
+                </tr>
+                <tr>
+                    <td>Oliver Wilson</td>
+                    <td>德语</td>
+                    <td>《The Sorrows of Young Werther》</td>
+                    <td>DSH-2</td>
+                    <td><a href="tel:13900139000">电话联系</a></td>
+                </tr>
+                <tr>
+                    <td>陈雨桐</td>
+                    <td>法语</td>
+                    <td>《Le Petit Prince》</td>
+                    <td>TCF B2</td>
+                    <td><a href="mailto:chen@example.com">邮件联系</a></td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- ④页面链接区 -->
+        <div>
+            <h3>相关链接</h3>
+            <div>
+                <a href="https://hongchenwusdnu.github.io/bookstore/job4.html" class="red">查看往期交流照片</a>
+                <a href="https://szy904.github.io/szy904./job3.html" class="blue">在线咨询阅读技巧</a>
+            </div>
+        </div>
+
+        <!-- ⑤底部公告区 -->
+        <div class="notice">
+            <h3>活动公告</h3>
+            <p>1. 活动时间：每周五晚19:00-21:30，遇节假日顺延，具体以群内通知为准<br></p>
+            <p>2. 活动地点：市图书馆三楼外文阅览室（需携带本人身份证或读者证入场）<br></p>
+            <p>3. 新增福利：每期将抽取3名参与者赠送外语原版书签套装，分享内容优质者可获得经典原著译本一本<br></p>
+            <p>4. 温馨提示：为保证交流质量，每期报名人数限20人，报满即止，请提前3天完成报名确认！</p>
+        </div>
+    </div>
+</body>
+</html>
